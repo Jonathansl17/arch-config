@@ -323,9 +323,11 @@ say "Installing sysctl configs"
 sudo cp "$REPO_DIR/sysctl/99-swappiness.conf" /etc/sysctl.d/99-swappiness.conf
 sudo sysctl --system >/dev/null 2>&1
 
-# --- 4f-bis. NetworkManager drop-ins (per-network WiFi MAC) ---
+# --- 4f-bis. NetworkManager drop-ins (generated MAC, hidden hostname) ---
 say "Installing NetworkManager configs"
-sudo install -Dm644 "$REPO_DIR/networkmanager/mac-random.conf" /etc/NetworkManager/conf.d/mac-random.conf
+for conf in mac-random.conf hide-hostname.conf; do
+    sudo install -Dm644 "$REPO_DIR/networkmanager/$conf" "/etc/NetworkManager/conf.d/$conf"
+done
 if systemctl is-active --quiet NetworkManager; then
     sudo nmcli general reload conf
 fi
