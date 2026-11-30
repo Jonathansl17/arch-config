@@ -58,8 +58,6 @@ source "$SCRIPT_DIR/lib/system-stores.sh"
 source "$SCRIPT_DIR/lib/link-migrate.sh"
 # shellcheck source=lib/offload-dirs.sh
 source "$SCRIPT_DIR/lib/offload-dirs.sh"
-# shellcheck source=lib/sxhkd-screenshots.sh
-source "$SCRIPT_DIR/lib/sxhkd-screenshots.sh"
 
 ensure_ides_closed "$USER_NAME" || exit 1
 
@@ -95,7 +93,6 @@ echo "=== User: dirs kept as REAL dirs in \$HOME (never offloaded) ==="
 for d in "${KEEP_IN_HOME_DIRS[@]}"; do
   keep_real_dir "$USER_HOME/$d" "$USER_NAME"
 done
-update_sxhkd_screenshots "$USER_HOME" "$USER_HOME/screenshots"
 
 echo
 echo "=== User: heavy ~/.local/share entries ==="
