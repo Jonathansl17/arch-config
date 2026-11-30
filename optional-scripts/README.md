@@ -33,11 +33,12 @@ via symlinks. Future writes auto-redirect because originals become symlinks.
 
 Targets:
 - `~/.cache` (whole dir → catches every XDG-cache app)
-- `~/.gradle ~/.npm ~/.cargo ~/.nvm ~/.jdks ~/.javacpp ~/.android`
-  `~/.vscode ~/.vscode-server ~/.codex ~/.claude ~/.net ~/.dotnet ~/.pipx`
-- `~/.local/share/{pnpm,JetBrains,pipx,Steam,flatpak,containers}`
-- `/var/cache/pacman/pkg`
-- `/var/lib/docker`
+- Dev tool dotdirs and `~/.local/share` entries listed in `lib/offload-dirs.sh`
+- pacman cache and docker data-root → `/mnt/data/system/*`, by rewriting
+  `CacheDir` in `/etc/pacman.conf` and `data-root` in
+  `/etc/docker/daemon.json` (`lib/system-stores.sh`). The data is moved from
+  wherever the config points, so running it after `migrate-to-home.sh`
+  really moves the stores instead of leaving them in `$HOME`.
 
 If `/mnt/data` is not set up, runs the `setup-data-disk.sh` flow first
 (detects Windows/other OS on a spare disk and erases it only after `DESTROY`).
@@ -59,7 +60,8 @@ Flattens caches/dev stores directly under `$HOME` (no nesting). Targets:
 `~/.gradle`, `~/.npm`, ...), `~/share-<name>` for `~/.local/share/*`.
 User dotdirs become symlinks to their flat target. Use to consolidate
 everything on the Arch disk; cleans up legacy `~/storage` and `~/system`
-nests if present. Applies the same IDE guard and keeps
+nests if present, and pulls everything back from `/mnt/data` (empty
+leftovers there are removed). Applies the same IDE guard and keeps
 `~/screenshots` and `~/.m2` as real dirs, like `migrate-to-mnt-data.sh`.
 
 ```bash
