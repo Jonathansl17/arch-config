@@ -63,6 +63,9 @@ select a word, press `F2`, and every occurrence in the file gets a caret, like
 `ctrl+shift+l` in VS Code. `GotoNextError` is unbound to free `F2`. Semantic
 rename across the project stays on `shift+F6` (`RenameElement`).
 
+`Generate` (the editor's `alt+insert` menu: Add Starters, Dependency, getters,
+constructors) is also bound to `alt+d`, which is easier to reach than `insert`.
+
 ## IntelliJ advanced settings (`intellij-advancedSettings.xml`)
 
 Deployed to `<config>/options/advancedSettings.xml`. Notable entry:
