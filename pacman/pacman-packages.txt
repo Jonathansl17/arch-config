@@ -141,6 +141,7 @@ dosfstools
 pahole
 tree
 perl-image-exiftool
+perl-archive-zip
 zoxide
 fzf
 rsync
