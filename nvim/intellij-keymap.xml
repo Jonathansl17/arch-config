@@ -12,6 +12,11 @@
   <action id="ActivateProjectToolWindow">
     <keyboard-shortcut first-keystroke="alt 1" />
   </action>
+  <action id="Arrangement.Rule.Edit" />
+  <action id="BookmarksView.Rename" />
+  <action id="ChangesView.Rename">
+    <keyboard-shortcut first-keystroke="shift f6" />
+  </action>
   <action id="CloseContent">
     <keyboard-shortcut first-keystroke="ctrl f4" />
     <keyboard-shortcut first-keystroke="alt q" />
@@ -21,8 +26,19 @@
     <keyboard-shortcut first-keystroke="shift ctrl 7" />
   </action>
   <action id="Console.TableResult.DeleteRows" />
+  <action id="Console.TableResult.EditValue">
+    <keyboard-shortcut first-keystroke="enter" />
+    <keyboard-shortcut first-keystroke="alt enter" />
+  </action>
+  <action id="Console.TableResult.GotoReferencedResult">
+    <mouse-shortcut keystroke="button1 doubleClick" />
+    <keyboard-shortcut first-keystroke="enter" />
+    <keyboard-shortcut first-keystroke="alt enter" />
+  </action>
   <action id="DatabaseView.FullTextSearch" />
   <action id="DatabaseView.Tools" />
+  <action id="Debugger.EditArrayFilter" />
+  <action id="Debugger.EditCustomField" />
   <action id="Editor Redo">
     <keyboard-shortcut first-keystroke="ctrl y" />
   </action>
@@ -32,6 +48,13 @@
     <keyboard-shortcut first-keystroke="escape" />
     <keyboard-shortcut first-keystroke="alt e" />
   </action>
+  <action id="Git.Rename.Local.Branch">
+    <keyboard-shortcut first-keystroke="shift f6" />
+  </action>
+  <action id="Git.Reword.Commit">
+    <keyboard-shortcut first-keystroke="shift f6" />
+  </action>
+  <action id="GotoNextError" />
   <action id="HideActiveWindow">
     <keyboard-shortcut first-keystroke="shift escape" />
     <keyboard-shortcut first-keystroke="alt m" />
@@ -55,8 +78,17 @@
     <keyboard-shortcut first-keystroke="alt comma" />
   </action>
   <action id="RunAnything" />
+  <action id="SelectAllOccurrences">
+    <keyboard-shortcut first-keystroke="shift ctrl alt j" />
+    <keyboard-shortcut first-keystroke="f2" />
+  </action>
+  <action id="ShelvedChanges.Rename">
+    <keyboard-shortcut first-keystroke="shift f6" />
+  </action>
   <action id="ShowSearchHistory" />
   <action id="SpeedSearch" />
+  <action id="SwitcherNextProblemFallback" />
+  <action id="Table-startEditing" />
   <action id="Terminal.SearchInCommandHistory" />
   <action id="TextSearchAction" />
   <action id="ToggleBookmark7" />
@@ -77,7 +109,9 @@
     <keyboard-shortcut first-keystroke="k" />
     <keyboard-shortcut first-keystroke="up" />
   </action>
+  <action id="Tree-startEditing" />
   <action id="UsageView.Rerun" />
   <action id="Vcs.ToggleAmendCommitMode" />
+  <action id="XDebugger.SetValue" />
   <action id="copilot.diffBlock.accept" />
 </keymap>

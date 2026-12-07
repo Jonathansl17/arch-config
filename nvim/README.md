@@ -58,6 +58,11 @@ disabled (`intellij-ui.lnf.xml`) so the unconsumed key does not open the Edit me
 latam layout `/` is `shift+7`, so the second binding is the physical key for
 `ctrl+/`. `ToggleBookmark7` is unbound to free that chord.
 
+`SelectAllOccurrences` is bound to `F2` (plus its default `ctrl+alt+shift+j`):
+select a word, press `F2`, and every occurrence in the file gets a caret, like
+`ctrl+shift+l` in VS Code. `GotoNextError` is unbound to free `F2`. Semantic
+rename across the project stays on `shift+F6` (`RenameElement`).
+
 ## IntelliJ advanced settings (`intellij-advancedSettings.xml`)
 
 Deployed to `<config>/options/advancedSettings.xml`. Notable entry:
