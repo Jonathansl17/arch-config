@@ -66,11 +66,16 @@ rename across the project stays on `shift+F6` (`RenameElement`).
 `Generate` (the editor's `alt+insert` menu: Add Starters, Dependency, getters,
 constructors) is also bound to `alt+d`, which is easier to reach than `insert`.
 
+`EditorToggleUseSoftWraps` (soft wrap of long lines in the current editor) is
+bound to `alt+z`, the same key VS Code uses for word wrap.
+
 ## IntelliJ advanced settings (`intellij-advancedSettings.xml`)
 
 Deployed to `<config>/options/advancedSettings.xml`. Notable entry:
 `compiler.automake.allow.when.app.running = true`, which lets auto-build
 recompile while a Spring Boot app is running so DevTools can restart it.
+`floating.codeToolbar.hide = true` hides the floating toolbar that pops up over
+selected code.
 "Build project automatically" itself is a per-project setting stored in
 `.idea/workspace.xml`, so it has to be enabled in each project.
 
