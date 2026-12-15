@@ -9,17 +9,13 @@
     <keyboard-shortcut first-keystroke="ctrl y" />
   </action>
   <action id="ActivateBookmarksToolWindow" />
-  <action id="ActivateProjectToolWindow">
-    <keyboard-shortcut first-keystroke="alt 1" />
-  </action>
+  <action id="ActivateProjectToolWindow" />
   <action id="Arrangement.Rule.Edit" />
   <action id="BookmarksView.Rename" />
   <action id="ChangesView.Rename">
     <keyboard-shortcut first-keystroke="shift f6" />
   </action>
-  <action id="CloseContent">
-    <keyboard-shortcut first-keystroke="ctrl f4" />
-  </action>
+  <action id="CloseContent" />
   <action id="CloseEditor">
     <keyboard-shortcut first-keystroke="alt q" />
   </action>
@@ -98,6 +94,7 @@
   <action id="SpeedSearch" />
   <action id="SwitcherNextProblemFallback" />
   <action id="Table-startEditing" />
+  <action id="Terminal.CloseTab" />
   <action id="Terminal.SearchInCommandHistory" />
   <action id="TextSearchAction" />
   <action id="ToggleBookmark7" />
