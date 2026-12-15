@@ -19,6 +19,8 @@
   </action>
   <action id="CloseContent">
     <keyboard-shortcut first-keystroke="ctrl f4" />
+  </action>
+  <action id="CloseEditor">
     <keyboard-shortcut first-keystroke="alt q" />
   </action>
   <action id="CommentByLineComment">
