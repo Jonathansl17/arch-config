@@ -1,10 +1,25 @@
 #!/bin/bash
-# Xournal++ launcher (detached). Any .xopp argument that does not exist yet
-# is seeded from ~/templates/template.xopp before opening.
+# Xournal++ launcher (detached).
+# - An argument that exists is opened as-is.
+# - A missing argument without an extension gets ".xopp" appended
+#   (x notes -> notes.xopp).
+# - Any .xopp that does not exist yet is seeded from the template.
+readonly TEMPLATE=~/templates/template.xopp
+readonly EXT=.xopp
+
+args=()
 for arg in "$@"; do
     case "$arg" in
         -*) ;;
-        *.xopp) [ -e "$arg" ] || cp ~/templates/template.xopp "$arg" ;;
+        *)
+            if [ ! -e "$arg" ] && [[ "${arg##*/}" != *.* ]]; then
+                arg+="$EXT"
+            fi
+            if [[ "$arg" == *"$EXT" && ! -e "$arg" ]]; then
+                cp "$TEMPLATE" "$arg" || exit 1
+            fi
+            ;;
     esac
+    args+=("$arg")
 done
-setsid -f /usr/bin/xournalpp "$@" >/dev/null 2>&1
+setsid -f /usr/bin/xournalpp "${args[@]}" >/dev/null 2>&1
