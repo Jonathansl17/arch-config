@@ -147,6 +147,7 @@ fzf
 rsync
 pandoc-cli
 zbar
+yt-dlp
 
 # --- Power / hardware monitoring ---
 power-profiles-daemon
