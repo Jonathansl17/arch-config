@@ -110,6 +110,9 @@ super + d
 super + e
     pcmanfm
 
+super + i
+    idea
+
 super + p
     postman
 
