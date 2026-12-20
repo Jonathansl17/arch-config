@@ -137,6 +137,7 @@ Print
     sh -c 'd="$HOME/screenshots"; mkdir -p "$d" && f="$d/$(date +%Y%m%d-%H%M%S).png" && maim -s "$f" && ~/bin/clipcopy "$f"'
 
 
+
 ########################
 # DESKTOPS (super + number)
 # 1-5 -> primary monitor | 6-0 -> external (when present)
