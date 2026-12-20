@@ -1,6 +1,8 @@
 #! /bin/sh
 
-pgrep -x sxhkd > /dev/null || sxhkd &
+# -m -1: re-grab keys on every keymap change. X may apply the latam layout after
+# sxhkd starts, which would leave layout-specific keys such as ntilde ungrabbed.
+pgrep -x sxhkd > /dev/null || sxhkd -m -1 &
 
 xsetroot -cursor_name left_ptr
 
