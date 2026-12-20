@@ -116,6 +116,9 @@ super + i
 super + p
     postman
 
+super + ntilde
+    /usr/pgadmin4/bin/pgadmin4
+
 super + t
     Telegram
 
