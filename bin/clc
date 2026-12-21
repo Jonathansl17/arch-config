@@ -130,10 +130,12 @@ measured() {
 }
 
 # --- pacman package cache -----------------------------------------------------
+# CacheDir comes from pacman.conf: it is not always /var/cache/pacman/pkg.
 if command -v paccache >/dev/null; then
-    MEASURE_PATHS=(/var/cache/pacman/pkg)
+    mapfile -t PACMAN_CACHE_DIRS < <(pacman-conf CacheDir)
+    MEASURE_PATHS=("${PACMAN_CACHE_DIRS[@]}")
     measured "pacman cache (keeping newest 1 of each)" sudo paccache -rk1
-    MEASURE_PATHS=(/var/cache/pacman/pkg)
+    MEASURE_PATHS=("${PACMAN_CACHE_DIRS[@]}")
     measured "pacman cache (uninstalled packages)"     sudo paccache -ruk0
 else
     skip "paccache not installed (pacman-contrib)"
@@ -200,7 +202,8 @@ done
 # Keep the per-path summary lines, and total up the amounts they report.
 journal_vacuum() {
     local line out freed=0
-    out=$(sudo journalctl --vacuum-size=200M 2>&1 | grep '^Vacuuming done' | grep -v 'freed 0B')
+    # --rotate first archives the active files, so the vacuum can delete them.
+    out=$(sudo journalctl --rotate --vacuum-time=1s 2>&1 | grep '^Vacuuming done' | grep -v 'freed 0B')
     [ -n "$out" ] && printf '%s\n' "$out" | sed 's/^/    /' >&2
     while IFS= read -r line; do
         [ -n "$line" ] || continue
@@ -211,7 +214,7 @@ journal_vacuum() {
 
 if command -v journalctl >/dev/null; then
     jsize=$(journalctl --disk-usage 2>/dev/null | grep -oE '[0-9.]+[KMG]' | head -1)
-    if confirm "vacuum systemd journal (${jsize:-?}) down to 200M?"; then
+    if confirm "delete ALL systemd journal logs (${jsize:-?}), cannot be undone?"; then
         if [ "$DRY_RUN" -eq 1 ]; then
             skip "journal vacuum (dry run, currently ${jsize:-?})"
         else
